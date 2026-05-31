@@ -1,0 +1,94 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #ffffff;
+  --bg2:     #ffffff;
+  --bg3:     #f5f5f7;
+  --border:  #e4e6eb;
+  --text:    #0a0a0a;
+  --text2:   #666666;
+  --accent:  #4f46e5;
+  --accent2: #10b981;
+  --red:     #ef4444;
+  --amber:   #f59e0b;
+  --blue:    #3b82f6;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Sidebar always visible on desktop ─────────────────── */
+.sidebar {
+  /* static positioning on desktop (overrides fixed JS style) */
+  position: fixed !important;
+  transform: translateX(0) !important;
+}
+
+/* ── Main content offset ─────────────────────────────────── */
+.app-main {
+  margin-left: 220px;
+  padding: 32px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Shared card ─────────────────────────────────────────── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.page-sub {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 24px;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Mobile (≤ 768 px) ──────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Show hamburger topbar */
+  .mobile-topbar {
+    display: flex !important;
+  }
+
+  /* Sidebar hidden off-screen by default */
+  .sidebar {
+    transform: translateX(-100%) !important;
+  }
+  /* Sidebar open state */
+  .sidebar.sidebar-open {
+    transform: translateX(0) !important;
+  }
+
+  /* Main: no left margin, add top offset for topbar */
+  .app-main {
+    margin-left: 0;
+    padding: 68px 16px 24px;
+  }
+
+  .page-title { font-size: 18px; }
+}
+
+/* ── Tablet (769 – 1024 px) ─────────────────────────────── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .app-main {
+    padding: 24px 20px;
+  }
+}
