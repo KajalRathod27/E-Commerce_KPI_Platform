@@ -1,5 +1,5 @@
 fastapi==0.111.0
 uvicorn==0.30.0
-pandas==2.2.0
+pandas>=2.2.0
 faker==24.0.0
 python-dotenv==1.0.1
